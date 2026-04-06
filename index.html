@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sambal Penyetan – by Melaney Ricardo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chili: '#C8202C',
+            chilid: '#9e1822',
+            brown: '#7C3D12',
+            cream: '#FAF4EC',
+            creamd: '#F3E9D8',
+            dark: '#180804',
+            mid: '#3D1808',
+            gold: '#C69214',
+            goldd: '#A07A10',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #FAF4EC; color: #180804; overflow-x: hidden; }
+
+    /* Subtle grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── Navbar ── */
+    #navbar { transition: all 0.4s ease; }
+    #navbar.scrolled {
+      background: rgba(250,244,236,0.97) !important;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 rgba(200,32,44,0.08), 0 8px 40px rgba(0,0,0,0.06);
+    }
+    #navbar.scrolled .nav-link { color: #180804; }
+    #navbar.scrolled .nav-link:hover { color: #C8202C; }
+    #navbar.scrolled .logo-text { color: #180804; }
+    #navbar.scrolled .logo-sub { color: #C8202C; }
+
+    /* ── Hero ── */
+    .hero-bg {
+      background: linear-gradient(160deg, #180804 0%, #2e0c06 45%, #4a1510 100%);
+      position: relative;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(200,32,44,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(198,146,20,0.06) 0%, transparent 40%);
+    }
+    .hero-line { animation: drawLine 1.2s ease forwards; }
+    @keyframes drawLine { from { width: 0; } to { width: 48px; } }
+
+    /* Hero text animation */
+    .h-reveal { opacity: 0; transform: translateY(24px); animation: hUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+    @keyframes hUp { to { opacity: 1; transform: translateY(0); } }
+    .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.25s; }
+    .d3 { animation-delay: 0.4s; } .d4 { animation-delay: 0.55s; }
+    .d5 { animation-delay: 0.7s; }
+
+    /* ── Ticker ── */
+    .ticker-wrap { overflow: hidden; }
+    .ticker { display: flex; animation: tick 35s linear infinite; white-space: nowrap; }
+    .ticker:hover { animation-play-state: paused; }
+    @keyframes tick { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal-l { opacity: 0; transform: translateX(-32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal-r { opacity: 0; transform: translateX(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.in, .reveal-l.in, .reveal-r.in { opacity: 1; transform: none; }
+
+    /* ── Flame divider ── */
+    .flame { width: 48px; height: 2px; background: linear-gradient(90deg, #C8202C, #C69214); border-radius: 2px; }
+
+    /* ── Section label ── */
+    .sec-label { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #C8202C; }
+
+    /* ── Menu card ── */
+    .menu-card { transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: default; }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(200,32,44,0.12); }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      background: #C8202C; color: #fff; border: 2px solid #C8202C;
+      transition: all 0.25s ease; position: relative; overflow: hidden;
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; inset: 0;
+      background: #fff; transform: scaleX(0); transform-origin: right;
+      transition: transform 0.3s ease; z-index: 0;
+    }
+    .btn-primary:hover::after { transform: scaleX(1); transform-origin: left; }
+    .btn-primary:hover { color: #C8202C; }
+    .btn-primary > * { position: relative; z-index: 1; }
+
+    .btn-ghost { border: 1.5px solid rgba(255,255,255,0.3); color: #fff; transition: all 0.25s ease; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.6); }
+
+    /* ── Branch card ── */
+    .branch-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .branch-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,0.1); }
+
+    /* ── Platform buttons ── */
+    .p-gofood { background: #EE3124; }
+    .p-grab { background: #00B14F; }
+    .p-shopee { background: #EE4D2D; }
+    .platform-btn { transition: transform 0.2s ease, filter 0.2s ease; }
+    .platform-btn:hover { transform: scale(1.04); filter: brightness(1.1); }
+
+    /* ── Order cards ── */
+    .order-card { transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.08); }
+    .order-card:hover { background: #C8202C !important; border-color: #C8202C; transform: translateY(-4px); }
+    .order-card:hover .oc-icon { background: rgba(255,255,255,0.2); }
+    .order-card:hover .oc-label { color: rgba(255,255,255,0.7); }
+    .order-card:hover .oc-arrow { color: #fff; opacity: 1; }
+
+    /* ── Mobile menu ── */
+    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    #mobile-menu.open { max-height: 420px; }
+
+    /* ── Stats ── */
+    .stat-divider { width: 1px; background: rgba(255,255,255,0.15); }
+
+    /* ── Filter tabs ── */
+    .ftab { border: 1.5px solid #e5d8cb; color: #180804; transition: all 0.2s ease; font-size: 13px; }
+    .ftab:hover { border-color: #C8202C; color: #C8202C; }
+    .ftab.active { background: #C8202C; border-color: #C8202C; color: #fff; }
+
+    /* ── Feature grid ── */
+    .feat-card { background: #fff; border-radius: 16px; padding: 20px; display: flex; align-items: flex-start; gap: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); transition: box-shadow 0.2s; }
+    .feat-card:hover { box-shadow: 0 4px 20px rgba(200,32,44,0.08); }
+
+    /* ── Social card ── */
+    .soc-card { transition: all 0.25s ease; }
+    .soc-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+
+    /* ── Decorative chili ── */
+    .deco-chili { animation: floatChili 6s ease-in-out infinite; }
+    @keyframes floatChili { 0%,100% { transform: translateY(-50%) rotate(-8deg); } 50% { transform: translateY(calc(-50% - 16px)) rotate(4deg); } }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF4EC; }
+    ::-webkit-scrollbar-thumb { background: #C8202C; border-radius: 3px; }
+
+    /* Wavy bottom hero */
+    .hero-wave { position: absolute; bottom: -1px; left: 0; right: 0; }
+
+    /* Badge pulse */
+    .badge-new { animation: pulseBadge 2s ease-in-out infinite; }
+    @keyframes pulseBadge { 0%,100% { box-shadow: 0 0 0 0 rgba(200,32,44,0.4); } 50% { box-shadow: 0 0 0 8px rgba(200,32,44,0); } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 md:px-14 py-5">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 bg-chili rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-md">
+        <!-- SP custom icon -->
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 2C7 2 5 4.5 5 6.5C5 8.5 6.5 9.5 7 10C5.5 10.5 4 12 4 14C4 16.5 6.5 18 10 18C13.5 18 16 16.5 16 14C16 12 14.5 10.5 13 10C13.5 9.5 15 8.5 15 6.5C15 4.5 13 2 10 2Z" fill="white" opacity="0.9"/>
+          <path d="M10 4C11.5 4 13 5.2 13 6.5C13 7.8 11.8 8.5 10 8.5C8.2 8.5 7 7.8 7 6.5C7 5.2 8.5 4 10 4Z" fill="#C8202C"/>
+          <path d="M10 10.5C12.2 10.5 14 11.8 14 14C14 15.5 12.5 16.5 10 16.5C7.5 16.5 6 15.5 6 14C6 11.8 7.8 10.5 10 10.5Z" fill="#C8202C"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text font-display font-bold text-white text-[17px] leading-tight tracking-wide">Sambal Penyetan</div>
+        <div class="logo-sub font-body text-[10px] text-red-300 tracking-[0.22em] uppercase">by Melaney Ricardo</div>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-7">
+      <a href="#tentang" class="nav-link font-body text-white/75 hover:text-white text-sm font-medium transition-colors">Tentang</a>
+      <a href="#menu" class="nav-link font-body text-white/75 hover:text-white text-sm font-medium transition-colors">Menu</a>
+      <a href="#cabang" class="nav-link font-body text-white/75 hover:text-white text-sm font-medium transition-colors">Cabang</a>
+      <a href="#pesan" class="nav-link font-body text-white/75 hover:text-white text-sm font-medium transition-colors">Pesan</a>
+      <a href="https://wa.me/6285184000373" target="_blank"
+         class="btn-primary px-5 py-2.5 rounded-full text-sm font-semibold font-body inline-flex items-center gap-2">
+        <!-- WhatsApp icon SVG -->
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13.6 2.4A7.84 7.84 0 0 0 8 0C3.6 0 0 3.6 0 8c0 1.4.4 2.8 1 4L0 16l4.2-1.1c1.1.6 2.5.9 3.8.9 4.4 0 8-3.6 8-8 0-2.1-.8-4.1-2.4-5.4zm-5.6 12c-1.2 0-2.4-.3-3.4-.9l-.2-.1-2.5.7.7-2.4-.2-.3C1.8 10.4 1.4 9.2 1.4 8c0-3.6 2.9-6.6 6.6-6.6 1.8 0 3.4.7 4.6 1.9 1.3 1.2 1.9 2.9 1.9 4.7-.1 3.6-3 6.4-6.5 6.4zm3.6-4.9c-.2-.1-1.2-.6-1.3-.6-.2-.1-.3-.1-.4.1s-.5.6-.6.7c-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.5-1-.6-.5-.9-1.1-1-1.3-.1-.2 0-.3.1-.4l.3-.3c.1-.1.1-.2.2-.3 0-.1 0-.2-.1-.3-.1-.1-.4-.9-.5-1.2-.1-.4-.3-.3-.4-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.9 2.2 1 2.3c.1.1 1.6 2.4 3.9 3.4.5.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.1-.1-.4-.2-.4-.4-.5z" fill="currentColor"/>
+        </svg>
+        <span>Pesan Sekarang</span>
+      </a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1.5" onclick="toggleMenu()">
+      <span class="w-6 h-0.5 bg-white rounded transition-all duration-300" id="h1"></span>
+      <span class="w-6 h-0.5 bg-white rounded transition-all duration-300" id="h2"></span>
+      <span class="w-6 h-0.5 bg-white rounded transition-all duration-300" id="h3"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden">
+    <div class="mt-3 bg-dark/96 backdrop-blur-2xl rounded-2xl px-6 py-6 flex flex-col gap-5 border border-white/10">
+      <a href="#tentang" class="font-body text-white/80 hover:text-white text-sm font-medium" onclick="toggleMenu()">Tentang Kami</a>
+      <a href="#menu" class="font-body text-white/80 hover:text-white text-sm font-medium" onclick="toggleMenu()">Menu</a>
+      <a href="#cabang" class="font-body text-white/80 hover:text-white text-sm font-medium" onclick="toggleMenu()">Cabang</a>
+      <a href="#pesan" class="font-body text-white/80 hover:text-white text-sm font-medium" onclick="toggleMenu()">Pesan</a>
+      <a href="https://wa.me/6285184000373" target="_blank" onclick="toggleMenu()"
+         class="btn-primary w-full py-3 rounded-full text-sm font-semibold text-center font-body inline-flex items-center justify-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.6 2.4A7.84 7.84 0 0 0 8 0C3.6 0 0 3.6 0 8c0 1.4.4 2.8 1 4L0 16l4.2-1.1c1.1.6 2.5.9 3.8.9 4.4 0 8-3.6 8-8 0-2.1-.8-4.1-2.4-5.4zm-5.6 12c-1.2 0-2.4-.3-3.4-.9l-.2-.1-2.5.7.7-2.4-.2-.3C1.8 10.4 1.4 9.2 1.4 8c0-3.6 2.9-6.6 6.6-6.6 1.8 0 3.4.7 4.6 1.9 1.3 1.2 1.9 2.9 1.9 4.7-.1 3.6-3 6.4-6.5 6.4zm3.6-4.9c-.2-.1-1.2-.6-1.3-.6-.2-.1-.3-.1-.4.1s-.5.6-.6.7c-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.5-1-.6-.5-.9-1.1-1-1.3-.1-.2 0-.3.1-.4l.3-.3c.1-.1.1-.2.2-.3 0-.1 0-.2-.1-.3-.1-.1-.4-.9-.5-1.2-.1-.4-.3-.3-.4-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.9 2.2 1 2.3c.1.1 1.6 2.4 3.9 3.4.5.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.1-.1-.4-.2-.4-.4-.5z" fill="currentColor"/></svg>
+        <span>Pesan Sekarang</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="home" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+  <div class="hero-pattern"></div>
+
+  <!-- Decorative chili illustration -->
+  <div class="deco-chili absolute right-0 md:right-16 top-1/2 opacity-10 md:opacity-15 pointer-events-none select-none">
+    <svg viewBox="0 0 200 320" class="w-40 md:w-64" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 310 C52 272 24 212 24 152 C24 90 58 38 100 12 C142 38 176 90 176 152 C176 212 148 272 100 310Z" fill="#C8202C"/>
+      <path d="M100 295 C62 260 40 208 40 155 C40 102 65 58 95 35" stroke="rgba(255,150,150,0.4)" stroke-width="3" fill="none"/>
+      <path d="M100 12 C100 12 112 -2 126 -8" stroke="#4CAF50" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M126 -8 C126 -8 148 -14 152 4" stroke="#4CAF50" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="82" cy="130" rx="6" ry="10" fill="white" opacity="0.25" transform="rotate(-15 82 130)"/>
+      <ellipse cx="112" cy="155" rx="6" ry="10" fill="white" opacity="0.25" transform="rotate(10 112 155)"/>
+      <path d="M60 75 C70 58 86 50 94 55" stroke="white" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <!-- Second decorative blob -->
+  <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-10" style="background: radial-gradient(circle, #C69214 0%, transparent 70%); transform: translate(-30%, 40%);"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-14 pt-36 pb-28 w-full relative z-10">
+    <div class="max-w-2xl">
+
+      <!-- Label -->
+      <div class="h-reveal d1 flex items-center gap-3 mb-7">
+        <div class="hero-line h-px bg-chili" style="width:0"></div>
+        <span class="sec-label text-chili/90">Autentik · Pedas · Nendang</span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="h-reveal d2 font-display text-6xl md:text-8xl font-bold text-white leading-[1.0] tracking-tight mb-6">
+        Sambal<br/>
+        <em class="text-chili" style="font-style:italic;">Penyetan</em>
+      </h1>
+
+      <!-- Subheading -->
+      <p class="h-reveal d3 font-body text-lg md:text-xl text-white/65 leading-relaxed mb-10 max-w-lg">
+        Cita rasa penyetan Jawa yang otentik, hadir di jantung Jakarta &amp; Depok —
+        <span class="text-gold font-semibold">by Melaney Ricardo.</span>
+        Pedas yang bikin ketagihan.
+      </p>
+
+      <!-- CTAs -->
+      <div class="h-reveal d4 flex flex-wrap gap-4">
+        <a href="#pesan" class="btn-primary px-8 py-3.5 rounded-full text-sm font-bold font-body inline-flex items-center gap-2.5">
+          <!-- Bag icon -->
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12l-1 9H3L2 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 4V3a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Pesan Sekarang</span>
+        </a>
+        <a href="#menu" class="btn-ghost px-8 py-3.5 rounded-full text-sm font-bold font-body inline-flex items-center gap-2.5">
+          <!-- Menu/list icon -->
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="1.5" rx="0.75" fill="currentColor"/><rect x="2" y="7.25" width="12" height="1.5" rx="0.75" fill="currentColor"/><rect x="2" y="10.5" width="8" height="1.5" rx="0.75" fill="currentColor"/></svg>
+          <span>Lihat Menu</span>
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="h-reveal d5 flex gap-8 mt-14">
+        <div class="text-center">
+          <div class="font-display text-4xl font-bold text-white leading-none mb-1">2</div>
+          <div class="font-body text-white/45 text-xs tracking-wide">Cabang</div>
+        </div>
+        <div class="stat-divider self-stretch"></div>
+        <div class="text-center">
+          <div class="font-display text-4xl font-bold text-white leading-none mb-1">1K+</div>
+          <div class="font-body text-white/45 text-xs tracking-wide">Pelanggan Puas</div>
+        </div>
+        <div class="stat-divider self-stretch"></div>
+        <div class="text-center">
+          <div class="font-display text-4xl font-bold text-white leading-none mb-1">4.9</div>
+          <div class="font-body text-white/45 text-xs tracking-wide">
+            <span class="inline-flex items-center gap-1">
+              <!-- Star icon -->
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="#C69214"><path d="M6 1l1.35 2.73L10.5 4.2l-2.25 2.2.53 3.1L6 8.02 3.22 9.5l.53-3.1L1.5 4.2l3.15-.47L6 1z"/></svg>
+              Rating
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full">
+      <path d="M0,36 C240,72 480,0 720,36 C960,72 1200,0 1440,36 L1440,72 L0,72 Z" fill="#FAF4EC"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ══════════════ TICKER ══════════════ -->
+<div class="bg-chili py-3 overflow-hidden">
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <div class="flex gap-10 pr-10 text-white font-body text-[13px] font-medium items-center">
+        <span class="inline-flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="white" opacity="0.8"><path d="M7 1.5C4.5 1.5 3 3.5 3 5C3 6.5 4.5 7.5 5 8C3.5 8.5 2 10 2 12C2 13.5 4 14 7 14C10 14 12 13.5 12 12C12 10 10.5 8.5 9 8C9.5 7.5 11 6.5 11 5C11 3.5 9.5 1.5 7 1.5Z"/></svg>
+          Sambal Penyetan by Melaney Ricardo
+        </span>
+        <span>·</span>
+        <span class="inline-flex items-center gap-2">
+          <svg width="12" height="14" viewBox="0 0 12 14" fill="white" opacity="0.8"><path d="M6 0C3.2 0 1 2.2 1 5C1 8.5 6 14 6 14s5-5.5 5-9C11 2.2 8.8 0 6 0zm0 7C4.9 7 4 6.1 4 5s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+          Kemang, Jakarta Selatan
+        </span>
+        <span>·</span>
+        <span class="inline-flex items-center gap-2">
+          <svg width="12" height="14" viewBox="0 0 12 14" fill="white" opacity="0.8"><path d="M6 0C3.2 0 1 2.2 1 5C1 8.5 6 14 6 14s5-5.5 5-9C11 2.2 8.8 0 6 0zm0 7C4.9 7 4 6.1 4 5s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+          Margonda, Depok
+        </span>
+        <span>·</span>
+        <span class="inline-flex items-center gap-2">
+          <svg width="16" height="14" viewBox="0 0 16 14" fill="white" opacity="0.8"><path d="M8 0C4 0 .5 3 .5 7S4 14 8 14s7.5-3 7.5-7S12 0 8 0zm0 12.5C4.7 12.5 2 10 2 7S4.7 1.5 8 1.5 14 4 14 7s-2.7 5.5-6 5.5z"/><path d="M8 3v4.5l3 1.5-.7 1.4L7 8.5V3H8z"/></svg>
+          GoFood · GrabFood · ShopeeFood
+        </span>
+        <span>·</span>
+        <span class="inline-flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="white" opacity="0.8"><path d="M12 2.4A6.86 6.86 0 0 0 7 0C3.15 0 0 3.15 0 7c0 1.23.35 2.45.88 3.5L0 14l3.68-.97C4.73 13.65 5.85 14 7 14c3.85 0 7-3.15 7-7 0-1.84-.7-3.59-2-4.6z"/></svg>
+          +62 851-8400-0373
+        </span>
+        <span>·</span>
+        <span>Penyetan Otentik Rasa Jawa</span>
+        <span>·</span>
+        <span>Rating Tertinggi di Kemang &amp; Depok</span>
+        <span>·</span>
+        <span>Pedas Nampol, Harga Terjangkau</span>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="flex gap-10 pr-10 text-white font-body text-[13px] font-medium items-center">
+        <span class="inline-flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="white" opacity="0.8"><path d="M7 1.5C4.5 1.5 3 3.5 3 5C3 6.5 4.5 7.5 5 8C3.5 8.5 2 10 2 12C2 13.5 4 14 7 14C10 14 12 13.5 12 12C12 10 10.5 8.5 9 8C9.5 7.5 11 6.5 11 5C11 3.5 9.5 1.5 7 1.5Z"/></svg>
+          Sambal Penyetan by Melaney Ricardo
+        </span>
+        <span>·</span>
+        <span class="inline-flex items-center gap-2"><svg width="12" height="14" viewBox="0 0 12 14" fill="white" opacity="0.8"><path d="M6 0C3.2 0 1 2.2 1 5C1 8.5 6 14 6 14s5-5.5 5-9C11 2.2 8.8 0 6 0zm0 7C4.9 7 4 6.1 4 5s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>Kemang, Jakarta Selatan</span>
+        <span>·</span>
+        <span class="inline-flex items-center gap-2"><svg width="12" height="14" viewBox="0 0 12 14" fill="white" opacity="0.8"><path d="M6 0C3.2 0 1 2.2 1 5C1 8.5 6 14 6 14s5-5.5 5-9C11 2.2 8.8 0 6 0zm0 7C4.9 7 4 6.1 4 5s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>Margonda, Depok</span>
+        <span>·</span>
+        <span>GoFood · GrabFood · ShopeeFood</span>
+        <span>·</span>
+        <span>+62 851-8400-0373</span>
+        <span>·</span>
+        <span>Pedas Nampol, Harga Terjangkau</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ TENTANG KAMI ══════════════ -->
+<section id="tentang" class="py-28 px-6 md:px-14 bg-cream">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Illustration card -->
+      <div class="reveal-l">
+        <div class="relative">
+          <div class="absolute -top-5 -left-5 w-full h-full bg-chili/8 rounded-3xl"></div>
+          <div class="relative bg-white rounded-3xl p-8 shadow-xl overflow-hidden">
+            <!-- Subtle bg pattern -->
+            <div class="absolute top-0 right-0 w-40 h-40 rounded-full" style="background:radial-gradient(circle, rgba(200,32,44,0.05) 0%, transparent 70%); transform:translate(30%,-30%)"></div>
+            <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+              <!-- Plate shadow -->
+              <ellipse cx="200" cy="300" rx="155" ry="22" fill="#E5D5C0" opacity="0.4"/>
+              <!-- Plate base -->
+              <ellipse cx="200" cy="275" rx="148" ry="20" fill="#F0E4CE"/>
+              <ellipse cx="200" cy="270" rx="142" ry="15" fill="white" opacity="0.8"/>
+              <!-- Rice mound -->
+              <ellipse cx="200" cy="248" rx="85" ry="36" fill="#FFFDE7"/>
+              <ellipse cx="200" cy="238" rx="78" ry="26" fill="#FFF8E1"/>
+              <!-- Chicken body -->
+              <path d="M118 212 C105 182 112 148 136 133 C162 117 192 128 196 152 C200 171 184 196 168 210 Z" fill="#C87710"/>
+              <path d="M122 208 C110 180 116 150 138 137 C160 124 187 134 191 154 C194 168 180 190 166 204 Z" fill="#D4890F"/>
+              <path d="M132 195 C125 178 128 160 140 150 C152 141 166 147 168 161 C170 172 162 186 153 192 Z" fill="#B86A0C"/>
+              <!-- Grill lines (fried texture) -->
+              <path d="M138 185 C140 174 148 169 155 172" stroke="#9B5500" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M148 195 C154 185 162 180 166 184" stroke="#9B5500" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <!-- Chicken bone -->
+              <rect x="174" y="112" width="7" height="30" rx="3.5" fill="#F5E6C8" transform="rotate(-18 177 127)"/>
+              <ellipse cx="174" cy="109" rx="6" ry="5" fill="#F5E6C8" transform="rotate(-18 174 109)"/>
+              <!-- Tempe block -->
+              <rect x="218" y="198" width="68" height="33" rx="7" fill="#8B5E1A" transform="rotate(-4 252 214)"/>
+              <rect x="220" y="200" width="64" height="29" rx="6" fill="#9E6E22" transform="rotate(-4 252 214)"/>
+              <circle cx="236" cy="213" r="3.5" fill="#6B4510" transform="rotate(-4 252 214)"/>
+              <circle cx="248" cy="209" r="3.5" fill="#6B4510" transform="rotate(-4 252 214)"/>
+              <circle cx="260" cy="215" r="3.5" fill="#6B4510" transform="rotate(-4 252 214)"/>
+              <circle cx="244" cy="221" r="3.5" fill="#6B4510" transform="rotate(-4 252 214)"/>
+              <circle cx="256" cy="217" r="3" fill="#6B4510" transform="rotate(-4 252 214)"/>
+              <!-- Sambal bowl -->
+              <ellipse cx="300" cy="248" rx="33" ry="16" fill="#C8202C" opacity="0.9"/>
+              <ellipse cx="300" cy="241" rx="31" ry="13" fill="#D02530"/>
+              <ellipse cx="300" cy="237" rx="27" ry="9" fill="#E03030"/>
+              <!-- Chili decoration on sambal -->
+              <path d="M286 237 C283 228 290 222 298 226" stroke="#8B0000" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M308 235 C313 227 321 225 323 231" stroke="#8B0000" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- Lalapan (cucumber) -->
+              <ellipse cx="155" cy="263" rx="19" ry="9" fill="#81C784" transform="rotate(-22 155 263)"/>
+              <ellipse cx="136" cy="270" rx="17" ry="8" fill="#A5D6A7" transform="rotate(-22 136 270)"/>
+              <ellipse cx="118" cy="276" rx="14" ry="7" fill="#C8E6C9" transform="rotate(-22 118 276)"/>
+              <!-- Steam -->
+              <path d="M158 114 C154 94 160 82 157 64" stroke="#d4c4b0" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+              <path d="M172 110 C168 90 174 78 171 60" stroke="#d4c4b0" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+              <path d="M186 106 C182 86 188 74 185 56" stroke="#d4c4b0" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+              <!-- Label -->
+              <text x="200" y="326" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" fill="#7C3D12" font-style="italic" font-weight="600">Penyetan Ayam Goreng</text>
+            </svg>
+          </div>
+          <!-- Badge -->
+          <div class="absolute -bottom-4 -right-4 bg-chili text-white rounded-2xl px-5 py-3.5 shadow-xl">
+            <div class="font-display text-lg font-bold leading-tight">Melaney</div>
+            <div class="font-body text-xs text-white/75 mt-0.5">Ricardo's Choice</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal-r">
+        <div class="flame mb-5"></div>
+        <span class="sec-label">Tentang Kami</span>
+        <h2 class="font-display text-4xl md:text-[52px] font-bold text-dark mt-3 mb-6 leading-[1.1]">
+          Warisan Rasa<br/>
+          <em class="text-chili">Penyetan Jawa</em>
+        </h2>
+        <p class="font-body text-dark/65 text-[15px] leading-relaxed mb-5">
+          Sambal Penyetan lahir dari kecintaan Melaney Ricardo terhadap kuliner Indonesia yang autentik. Berawal dari kerinduan akan cita rasa penyetan khas Jawa yang nendang, kini hadir untuk semua orang yang merindukan pedasnya sambal bawang dan gurihnya lauk gorengan.
+        </p>
+        <p class="font-body text-dark/65 text-[15px] leading-relaxed mb-10">
+          Setiap porsi dimasak dengan bumbu pilihan, sambal diulek segar setiap hari, dan lauk yang selalu renyah. Bukan sekadar makan — ini adalah <strong class="text-chili font-semibold">pengalaman nostalgia</strong> yang bikin ketagihan.
+        </p>
+
+        <!-- Features 2x2 -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Sambal segar -->
+          <div class="feat-card">
+            <div class="w-9 h-9 rounded-xl bg-red-50 flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C6 2 4.5 4.5 4.5 6.5C4.5 8.5 6 9.5 6.5 10C5 10.5 3.5 12 3.5 13.5C3.5 15.5 5.5 16.5 9 16.5C12.5 16.5 14.5 15.5 14.5 13.5C14.5 12 13 10.5 11.5 10C12 9.5 13.5 8.5 13.5 6.5C13.5 4.5 12 2 9 2Z" fill="#C8202C"/></svg>
+            </div>
+            <div>
+              <div class="font-body font-semibold text-dark text-[13px]">Sambal Segar</div>
+              <div class="font-body text-dark/50 text-xs mt-0.5">Diulek tiap hari</div>
+            </div>
+          </div>
+          <!-- Lauk pilihan -->
+          <div class="feat-card">
+            <div class="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C6.2 2 4 4.2 4 7C4 9.8 6.2 12 9 12C11.8 12 14 9.8 14 7C14 4.2 11.8 2 9 2ZM3 14v1h12v-1c0-1.7-2.7-3-6-3S3 12.3 3 14Z" fill="#D4890F"/></svg>
+            </div>
+            <div>
+              <div class="font-body font-semibold text-dark text-[13px]">Lauk Pilihan</div>
+              <div class="font-body text-dark/50 text-xs mt-0.5">Fresh & renyah</div>
+            </div>
+          </div>
+          <!-- Melaney Ricardo -->
+          <div class="feat-card">
+            <div class="w-9 h-9 rounded-xl bg-yellow-50 flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 3.6L15 6.3l-3 2.9.7 4.1L9 11.1l-3.7 2.2.7-4.1-3-2.9 4.2-.7L9 2z" fill="#C69214"/></svg>
+            </div>
+            <div>
+              <div class="font-body font-semibold text-dark text-[13px]">By Melaney Ricardo</div>
+              <div class="font-body text-dark/50 text-xs mt-0.5">Jaminan kualitas</div>
+            </div>
+          </div>
+          <!-- Delivery -->
+          <div class="feat-card">
+            <div class="w-9 h-9 rounded-xl bg-green-50 flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 6h10v8H1V6zm10 2l3 2v4h-3V8zM3 14a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill="#2E7D32"/></svg>
+            </div>
+            <div>
+              <div class="font-body font-semibold text-dark text-[13px]">Delivery Cepat</div>
+              <div class="font-body text-dark/50 text-xs mt-0.5">GoFood, GrabFood</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ MENU ══════════════ -->
+<section id="menu" class="py-28 px-6 md:px-14" style="background:#F3E9D8;">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-14 reveal">
+      <div class="flex justify-center mb-4"><div class="flame mx-auto"></div></div>
+      <span class="sec-label">Menu Unggulan</span>
+      <h2 class="font-display text-4xl md:text-[52px] font-bold text-dark mt-3 leading-tight">
+        Pilihan <em class="text-chili">Penyetan</em> Favorit
+      </h2>
+      <p class="font-body text-dark/55 mt-4 max-w-lg mx-auto text-[15px] leading-relaxed">
+        Semua menu disajikan dengan nasi hangat, lalapan segar, dan sambal bawang ulek yang bikin nagih
+      </p>
+
+      <!-- Filter tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mt-8">
+        <button class="ftab active px-5 py-2 rounded-full font-body font-semibold inline-flex items-center gap-1.5" data-cat="all" onclick="filterMenu('all',this)">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="1" y="2" width="12" height="2" rx="1"/><rect x="1" y="6" width="12" height="2" rx="1"/><rect x="1" y="10" width="8" height="2" rx="1"/></svg>
+          Semua
+        </button>
+        <button class="ftab px-5 py-2 rounded-full font-body font-semibold inline-flex items-center gap-1.5" data-cat="ayam" onclick="filterMenu('ayam',this)">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M10.5 3C9 1.5 7 1 5 2C3 3 2 5 2.5 7C3 9 5 10.5 7 10.5C8 10.5 9 10 9.5 9.5L12 12l1-1-2.5-2.5C11.5 7 12 5.5 11.5 4.5L10.5 3Z" opacity="0.9"/></svg>
+          Ayam
+        </button>
+        <button class="ftab px-5 py-2 rounded-full font-body font-semibold inline-flex items-center gap-1.5" data-cat="ikan" onclick="filterMenu('ikan',this)">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M1 7C1 7 3 4 7 4C11 4 13 7 13 7C13 7 11 10 7 10C3 10 1 7 1 7Z" opacity="0.9"/><circle cx="10" cy="7" r="1.2" fill="white"/></svg>
+          Ikan & Seafood
+        </button>
+        <button class="ftab px-5 py-2 rounded-full font-body font-semibold inline-flex items-center gap-1.5" data-cat="tambahan" onclick="filterMenu('tambahan',this)">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="1" y="5" width="12" height="7" rx="2" opacity="0.9"/><path d="M4 5V4a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          Tambahan
+        </button>
+        <button class="ftab px-5 py-2 rounded-full font-body font-semibold inline-flex items-center gap-1.5" data-cat="minuman" onclick="filterMenu('minuman',this)">
+          <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M2 1h8l-1 9.5C8.8 11.9 7.5 13 6 13S3.2 11.9 3 10.5L2 1z" opacity="0.9"/><path d="M1 1h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+          Minuman
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- ── Ayam Goreng ── -->
+      <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-black/4" data-cat="ayam">
+        <div class="h-44 flex items-center justify-center" style="background:linear-gradient(135deg,#FFF8EC,#FFE8C8);">
+          <svg viewBox="0 0 120 100" class="w-36 h-28" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="88" rx="46" ry="10" fill="#E5D5C0" opacity="0.45"/>
+            <path d="M34 66 C24 44 30 22 52 18 C68 15 84 26 85 44 C86 59 72 70 60 74Z" fill="#C87710"/>
+            <path d="M37 63 C28 42 33 24 52 21 C65 18 80 28 81 44 C82 57 70 66 59 70Z" fill="#D4890F"/>
+            <path d="M45 58 C40 44 43 32 54 27 C64 23 72 30 72 41 C72 51 64 59 55 63Z" fill="#B86A0C"/>
+            <rect x="58" y="6" width="6" height="18" rx="3" fill="#F5E6C8" transform="rotate(-12 61 15)"/>
+            <ellipse cx="90" cy="75" rx="18" ry="8" fill="#C8202C"/>
+            <ellipse cx="90" cy="72" rx="15" ry="6" fill="#D83030"/>
+            <ellipse cx="58" cy="78" rx="36" ry="10" fill="#FFFDE7"/>
+          </svg>
+        </div>
+        <div class="p-5 border-t border-black/5">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="font-display font-bold text-dark text-[18px] leading-snug">Penyetan Ayam Goreng</h3>
+            <span class="text-chili font-body font-bold text-sm ml-3 flex-shrink-0 mt-0.5">Rp 28K</span>
+          </div>
+          <p class="font-body text-dark/55 text-xs leading-relaxed mb-3">Ayam goreng renyah, nasi hangat, lalapan segar + sambal bawang ulek</p>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-0.5">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+            </div>
+            <span class="font-body text-dark/40 text-[11px]">Pedas Sedang</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Ayam Bakar ── -->
+      <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-black/4" data-cat="ayam">
+        <div class="h-44 flex items-center justify-center" style="background:linear-gradient(135deg,#FBE9E7,#FFCCBC);">
+          <svg viewBox="0 0 120 100" class="w-36 h-28" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="88" rx="46" ry="10" fill="#E5D5C0" opacity="0.4"/>
+            <path d="M28 62 C18 42 27 20 50 17 C70 15 86 27 86 45 C86 60 72 72 58 75Z" fill="#5D3000"/>
+            <path d="M31 59 C23 40 30 23 50 21 C68 18 83 29 83 45 C83 58 70 69 57 72Z" fill="#4A2600"/>
+            <line x1="40" y1="57" x2="58" y2="38" stroke="#2E1500" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+            <line x1="52" y1="62" x2="70" y2="44" stroke="#2E1500" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+            <rect x="56" y="5" width="6" height="18" rx="3" fill="#F5E6C8" transform="rotate(-12 59 14)"/>
+            <ellipse cx="92" cy="75" rx="16" ry="7" fill="#C8202C"/>
+            <ellipse cx="92" cy="72" rx="13" ry="5" fill="#D83030"/>
+            <ellipse cx="56" cy="79" rx="36" ry="10" fill="#FFFDE7"/>
+          </svg>
+        </div>
+        <div class="p-5 border-t border-black/5">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="font-display font-bold text-dark text-[18px] leading-snug">Penyetan Ayam Bakar</h3>
+            <span class="text-chili font-body font-bold text-sm ml-3 flex-shrink-0 mt-0.5">Rp 30K</span>
+          </div>
+          <p class="font-body text-dark/55 text-xs leading-relaxed mb-3">Ayam bakar bumbu kecap, nasi hangat, lalapan + sambal tomat</p>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-0.5">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+            </div>
+            <span class="font-body text-dark/40 text-[11px]">Pedas Ringan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Ayam Penyet ── -->
+      <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-black/4" data-cat="ayam">
+        <div class="h-44 flex items-center justify-center" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">
+          <svg viewBox="0 0 120 100" class="w-36 h-28" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="90" rx="48" ry="11" fill="#E5D5C0" opacity="0.4"/>
+            <ellipse cx="57" cy="66" rx="40" ry="18" fill="#C87710"/>
+            <ellipse cx="57" cy="63" rx="37" ry="14" fill="#D4890F"/>
+            <line x1="38" y1="60" x2="55" y2="70" stroke="#B86A0C" stroke-width="2"/>
+            <line x1="58" y1="55" x2="70" y2="68" stroke="#B86A0C" stroke-width="2"/>
+            <line x1="48" y1="58" x2="44" y2="73" stroke="#B86A0C" stroke-width="2"/>
+            <rect x="74" y="47" width="5" height="22" rx="2.5" fill="#F5E6C8" transform="rotate(20 76 58)"/>
+            <ellipse cx="88" cy="77" rx="18" ry="8" fill="#C8202C"/>
+            <ellipse cx="88" cy="74" rx="14" ry="6" fill="#E03030"/>
+            <ellipse cx="50" cy="80" rx="32" ry="9" fill="#FFFDE7"/>
+            <ellipse cx="24" cy="82" rx="10" ry="5" fill="#81C784" transform="rotate(-18 24 82)"/>
+            <ellipse cx="17" cy="78" rx="9" ry="4.5" fill="#A5D6A7" transform="rotate(-18 17 78)"/>
+          </svg>
+        </div>
+        <div class="p-5 border-t border-black/5">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <h3 class="font-display font-bold text-dark text-[18px] leading-snug">Penyetan Ayam Penyet</h3>
+              <span class="inline-block mt-1 text-[10px] font-body font-semibold bg-chili/10 text-chili px-2 py-0.5 rounded-full">Best Seller</span>
+            </div>
+            <span class="text-chili font-body font-bold text-sm ml-3 flex-shrink-0 mt-0.5">Rp 32K</span>
+          </div>
+          <p class="font-body text-dark/55 text-xs leading-relaxed mb-3">Ayam goreng dipenyet sambal terasi, nasi, lalapan timun & kemangi</p>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-0.5">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+            </div>
+            <span class="font-body text-dark/40 text-[11px]">Extra Pedas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Lele Goreng ── -->
+      <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-black/4" data-cat="ikan">
+        <div class="h-44 flex items-center justify-center" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);">
+          <svg viewBox="0 0 120 100" class="w-36 h-28" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="90" rx="48" ry="10" fill="#E5D5C0" opacity="0.4"/>
+            <path d="M18 57 C12 46 18 34 34 32 C50 30 82 38 97 49 C82 59 50 66 34 63Z" fill="#4E342E"/>
+            <path d="M20 55 C16 45 20 36 34 35 C49 33 79 41 92 50 C79 58 49 63 34 60Z" fill="#6D4C41"/>
+            <path d="M44 44 C46 39 52 39 54 44" stroke="#5D4037" stroke-width="1.5" fill="none"/>
+            <path d="M56 42 C58 37 64 37 65 42" stroke="#5D4037" stroke-width="1.5" fill="none"/>
+            <path d="M66 43 C68 38 74 38 75 43" stroke="#5D4037" stroke-width="1.5" fill="none"/>
+            <circle cx="90" cy="49" r="4" fill="white"/>
+            <circle cx="91" cy="49" r="2.5" fill="#1A1A1A"/>
+            <path d="M18 57 C8 50 3 41 8 36 L18 44" fill="#4E342E"/>
+            <path d="M18 57 C8 63 3 70 8 75 L18 63" fill="#4E342E"/>
+            <path d="M97 46 C102 42 108 40 110 44" stroke="#6D4C41" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M97 53 C102 56 108 57 110 53" stroke="#6D4C41" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="88" cy="79" rx="18" ry="7" fill="#C8202C"/>
+            <ellipse cx="88" cy="76" rx="14" ry="5" fill="#D83030"/>
+            <ellipse cx="50" cy="81" rx="32" ry="9" fill="#FFFDE7"/>
+          </svg>
+        </div>
+        <div class="p-5 border-t border-black/5">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="font-display font-bold text-dark text-[18px] leading-snug">Penyetan Lele Goreng</h3>
+            <span class="text-chili font-body font-bold text-sm ml-3 flex-shrink-0 mt-0.5">Rp 25K</span>
+          </div>
+          <p class="font-body text-dark/55 text-xs leading-relaxed mb-3">Lele goreng garing, nasi hangat, lalapan, sambal bawang khas</p>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-0.5">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+            </div>
+            <span class="font-body text-dark/40 text-[11px]">Pedas Sedang</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Udang Goreng ── -->
+      <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-black/4" data-cat="ikan">
+        <div class="h-44 flex items-center justify-center" style="background:linear-gradient(135deg,#F3E5F5,#E1BEE7);">
+          <svg viewBox="0 0 120 100" class="w-36 h-28" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="90" rx="48" ry="10" fill="#E5D5C0" opacity="0.4"/>
+            <path d="M76 30 C83 39 85 51 79 62 C73 72 60 75 52 69 C44 63 44 51 50 43 C56 35 69 26 76 30Z" fill="#FF8A65"/>
+            <path d="M74 32 C80 40 81 51 76 60 C71 69 60 72 53 67 C47 62 47 52 52 45 C58 37 69 29 74 32Z" fill="#FFAB91"/>
+            <path d="M55 46 C60 43 67 44 71 48" stroke="#FF7043" stroke-width="1.5" fill="none"/>
+            <path d="M53 53 C58 50 66 51 71 55" stroke="#FF7043" stroke-width="1.5" fill="none"/>
+            <path d="M53 60 C58 58 65 59 68 63" stroke="#FF7043" stroke-width="1.5" fill="none"/>
+            <ellipse cx="78" cy="30" rx="8" ry="6" fill="#FF7043"/>
+            <circle cx="81" cy="28" r="2" fill="#1A1A1A"/>
+            <path d="M81 26 C85 20 89 16 91 13" stroke="#FF8A65" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M79 25 C81 18 83 12 84 9" stroke="#FF8A65" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M52 69 C45 73 40 71 42 66 L50 65" fill="#FF8A65"/>
+            <ellipse cx="30" cy="79" rx="16" ry="7" fill="#C8202C"/>
+            <ellipse cx="30" cy="76" rx="13" ry="5" fill="#D83030"/>
+            <ellipse cx="60" cy="83" rx="35" ry="9" fill="#FFFDE7"/>
+          </svg>
+        </div>
+        <div class="p-5 border-t border-black/5">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="font-display font-bold text-dark text-[18px] leading-snug">Penyetan Udang Goreng</h3>
+            <span class="text-chili font-body font-bold text-sm ml-3 flex-shrink-0 mt-0.5">Rp 35K</span>
+          </div>
+          <p class="font-body text-dark/55 text-xs leading-relaxed mb-3">Udang goreng tepung renyah, nasi, lalapan + sambal petis</p>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-0.5">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+            </div>
+            <span class="font-body text-dark/40 text-[11px]">Pedas Ringan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Tahu Tempe ── -->
+      <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-black/4" data-cat="tambahan">
+        <div class="h-44 flex items-center justify-center" style="background:linear-gradient(135deg,#FFF8E1,#FFECB3);">
+          <svg viewBox="0 0 120 100" class="w-36 h-28" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="88" rx="50" ry="11" fill="#E5D5C0" opacity="0.4"/>
+            <rect x="18" y="46" width="50" height="30" rx="7" fill="#9E6E22"/>
+            <rect x="20" y="48" width="46" height="26" rx="6" fill="#B8832A"/>
+            <circle cx="33" cy="59" r="4" fill="#7C5214"/>
+            <circle cx="44" cy="54" r="4" fill="#7C5214"/>
+            <circle cx="55" cy="59" r="4" fill="#7C5214"/>
+            <circle cx="38" cy="65" r="4" fill="#7C5214"/>
+            <circle cx="50" cy="64" r="3.5" fill="#7C5214"/>
+            <rect x="74" y="43" width="30" height="30" rx="5" fill="#FFD54F"/>
+            <rect x="76" y="45" width="26" height="26" rx="4" fill="#FFE082"/>
+            <line x1="79" y1="51" x2="99" y2="51" stroke="#FFD54F" stroke-width="1.5"/>
+            <line x1="79" y1="58" x2="99" y2="58" stroke="#FFD54F" stroke-width="1.5"/>
+            <line x1="79" y1="65" x2="99" y2="65" stroke="#FFD54F" stroke-width="1.5"/>
+            <line x1="87" y1="45" x2="87" y2="71" stroke="#FFD54F" stroke-width="1.5"/>
+            <ellipse cx="60" cy="83" rx="50" ry="10" fill="#F5ECD7" opacity="0.6"/>
+            <ellipse cx="106" cy="74" rx="12" ry="6" fill="#C8202C"/>
+            <ellipse cx="106" cy="71" rx="9" ry="4" fill="#D83030"/>
+          </svg>
+        </div>
+        <div class="p-5 border-t border-black/5">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="font-display font-bold text-dark text-[18px] leading-snug">Tahu Tempe Penyet</h3>
+            <span class="text-chili font-body font-bold text-sm ml-3 flex-shrink-0 mt-0.5">Rp 18K</span>
+          </div>
+          <p class="font-body text-dark/55 text-xs leading-relaxed mb-3">Tahu & tempe goreng dipenyet bersama sambal terasi yang menggugah selera</p>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-0.5">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="#C8202C"><path d="M5 1C3.5 1 2.5 2.5 2.5 3.5C2.5 4.5 3.5 5 4 5.5C3 6 2 7 2 8C2 9.2 3.2 9.5 5 9.5C6.8 9.5 8 9.2 8 8C8 7 7 6 6 5.5C6.5 5 7.5 4.5 7.5 3.5C7.5 2.5 6.5 1 5 1Z"/></svg>
+            </div>
+            <span class="font-body text-dark/40 text-[11px]">Pedas Sedang</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Bakwan ── -->
+      <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-black/4" data-cat="tambahan">
+        <div class="h-44 flex items-center justify-center" style="background:linear-gradient(135deg,#E8EAF6,#C5CAE9);">
+          <svg viewBox="0 0 120 100" class="w-36 h-28" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="88" rx="52" ry="11" fill="#E5D5C0" opacity="0.4"/>
+            <path d="M16 62 C12 51 18 38 33 35 C48 33 62 41 62 53 C62 65 50 71 38 69Z" fill="#C87710"/>
+            <path d="M18 60 C15 50 20 39 33 37 C47 35 60 43 60 54 C60 64 49 69 38 66Z" fill="#D4890F"/>
+            <path d="M26 51 C28 44 35 41 37 47" stroke="#4CAF50" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M38 48 C42 42 48 44 46 50" stroke="#81C784" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="85" cy="64" rx="24" ry="11" fill="#B86A0C" opacity="0.9"/>
+            <path d="M65 67 C62 57 67 46 80 44 C93 42 103 49 103 60 C103 70 93 74 82 72Z" fill="#C87710"/>
+            <path d="M67 65 C65 56 69 47 80 46 C92 44 101 51 101 61 C101 69 92 72 82 70Z" fill="#D4890F"/>
+            <ellipse cx="60" cy="84" rx="52" ry="11" fill="#F5ECD7" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="p-5 border-t border-black/5">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="font-display font-bold text-dark text-[18px] leading-snug">Bakwan Sayur</h3>
+            <span class="text-chili font-body font-bold text-sm ml-3 flex-shrink-0 mt-0.5">Rp 8K</span>
+          </div>
+          <p class="font-body text-dark/55 text-xs leading-relaxed mb-3">Bakwan sayur renyah, cocok jadi pelengkap penyetan favorit kamu</p>
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-1.5 rounded bg-dark/10"></div>
+            <span class="font-body text-dark/40 text-[11px]">Tidak Pedas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Es Teh ── -->
+      <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-black/4" data-cat="minuman">
+        <div class="h-44 flex items-center justify-center" style="background:linear-gradient(135deg,#E0F7FA,#B2EBF2);">
+          <svg viewBox="0 0 120 100" class="w-36 h-28" xmlns="http://www.w3.org/2000/svg">
+            <rect x="42" y="28" width="36" height="57" rx="8" fill="#FFF9C4" opacity="0.5"/>
+            <rect x="44" y="30" width="32" height="53" rx="7" fill="#FFF176"/>
+            <rect x="44" y="44" width="32" height="39" rx="7" fill="#FFD54F" opacity="0.8"/>
+            <rect x="48" y="50" width="10" height="10" rx="2.5" fill="white" opacity="0.85"/>
+            <rect x="62" y="47" width="10" height="10" rx="2.5" fill="white" opacity="0.85"/>
+            <rect x="52" y="62" width="10" height="10" rx="2.5" fill="white" opacity="0.85"/>
+            <rect x="68" y="18" width="5" height="57" rx="2.5" fill="#E91E63"/>
+            <rect x="68" y="18" width="5" height="10" rx="2.5" fill="#F48FB1"/>
+            <circle cx="44" cy="56" r="2" fill="rgba(255,255,255,0.6)"/>
+            <circle cx="76" cy="66" r="1.5" fill="rgba(255,255,255,0.6)"/>
+            <path d="M46 33 C48 32 50 31 50 37" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="p-5 border-t border-black/5">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="font-display font-bold text-dark text-[18px] leading-snug">Es Teh Manis</h3>
+            <span class="text-chili font-body font-bold text-sm ml-3 flex-shrink-0 mt-0.5">Rp 8K</span>
+          </div>
+          <p class="font-body text-dark/55 text-xs leading-relaxed mb-3">Es teh manis segar, penawar sempurna di tengah kepedasanmu</p>
+          <div class="flex items-center gap-2">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1C4.5 1 3 2.5 3 4.5C3 6 4 7.5 5 8L4.5 12h4L8 8c1-.5 2-2 2-3.5C10 2.5 8.5 1 6.5 1z" fill="#1565C0"/></svg>
+            <span class="font-body text-dark/40 text-[11px]">Segar &amp; Manis</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Es Jeruk ── -->
+      <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-black/4" data-cat="minuman">
+        <div class="h-44 flex items-center justify-center" style="background:linear-gradient(135deg,#E8F5E9,#DCEDC8);">
+          <svg viewBox="0 0 120 100" class="w-36 h-28" xmlns="http://www.w3.org/2000/svg">
+            <path d="M38 30 L32 82 Q32 90 40 90 L80 90 Q88 90 88 82 L82 30Z" fill="rgba(255,152,0,0.15)"/>
+            <path d="M40 32 L34 82 Q34 89 41 89 L79 89 Q86 89 86 82 L80 32Z" fill="#E0F2F1"/>
+            <path d="M36 55 L32 82 Q32 90 40 90 L80 90 Q88 90 88 82 L84 55Z" fill="#FF9800" opacity="0.8"/>
+            <circle cx="60" cy="48" r="18" fill="#FFA726"/>
+            <circle cx="60" cy="48" r="16" fill="#FFB74D"/>
+            <line x1="60" y1="32" x2="60" y2="64" stroke="#E65100" stroke-width="1.2"/>
+            <line x1="44" y1="40" x2="76" y2="56" stroke="#E65100" stroke-width="1.2"/>
+            <line x1="44" y1="56" x2="76" y2="40" stroke="#E65100" stroke-width="1.2"/>
+            <circle cx="60" cy="48" r="5" fill="#FF6F00" opacity="0.5"/>
+            <rect x="40" y="67" width="9" height="9" rx="2.5" fill="white" opacity="0.75"/>
+            <rect x="70" y="70" width="9" height="9" rx="2.5" fill="white" opacity="0.75"/>
+            <rect x="74" y="20" width="5" height="57" rx="2.5" fill="#4CAF50"/>
+          </svg>
+        </div>
+        <div class="p-5 border-t border-black/5">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="font-display font-bold text-dark text-[18px] leading-snug">Es Jeruk Segar</h3>
+            <span class="text-chili font-body font-bold text-sm ml-3 flex-shrink-0 mt-0.5">Rp 10K</span>
+          </div>
+          <p class="font-body text-dark/55 text-xs leading-relaxed mb-3">Jeruk peras segar dengan es batu, vitamin C alami yang menyegarkan</p>
+          <div class="flex items-center gap-2">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" fill="#FF9800" opacity="0.9"/><path d="M6.5 2.5v4l2.5 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span class="font-body text-dark/40 text-[11px]">Asam Manis Segar</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Menu CTA -->
+    <div class="text-center mt-12 reveal">
+      <a href="https://drive.google.com/drive/folders/1SEUUhUjzu2Sl520kZ-IccaQAdaadOWka" target="_blank"
+         class="btn-primary px-8 py-3.5 rounded-full font-body font-bold text-sm inline-flex items-center gap-2.5">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3h12v2H2V3zm0 4h12v6H2V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 10h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Lihat Menu Lengkap</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ CABANG ══════════════ -->
+<section id="cabang" class="py-28 px-6 md:px-14 bg-cream">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <div class="flex justify-center mb-4"><div class="flame mx-auto"></div></div>
+      <span class="sec-label">Cabang Kami</span>
+      <h2 class="font-display text-4xl md:text-[52px] font-bold text-dark mt-3 leading-tight">
+        Temukan Kami di<br/><em class="text-chili">Dua Lokasi</em>
+      </h2>
+      <p class="font-body text-dark/55 mt-4 max-w-lg mx-auto text-[15px]">Hadir di Kemang &amp; Depok untuk melayani lebih banyak pencinta penyetan</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- ── Kemang ── -->
+      <div class="branch-card bg-white rounded-3xl overflow-hidden shadow-lg reveal-l">
+        <div class="h-52 relative overflow-hidden" style="background:linear-gradient(145deg,#180804 0%,#4a1510 100%);">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 300 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="90" width="300" height="90" fill="#0d0503" opacity="0.9"/>
+              <rect x="8" y="58" width="28" height="82" rx="3" fill="#2a0e07"/><rect x="13" y="48" width="18" height="30" rx="2" fill="#1e0a05"/>
+              <rect x="46" y="68" width="24" height="72" rx="3" fill="#2a0e07"/>
+              <rect x="76" y="36" width="34" height="100" rx="3" fill="#3d1408"/><rect x="82" y="26" width="22" height="36" rx="2" fill="#2a0e07"/>
+              <rect x="118" y="55" width="18" height="85" rx="2" fill="#2a0e07"/>
+              <line x1="125" y1="105" x2="125" y2="140" stroke="#3d1408" stroke-width="4"/>
+              <ellipse cx="125" cy="94" rx="17" ry="16" fill="#1a3d0a" opacity="0.85"/>
+              <line x1="152" y1="100" x2="152" y2="140" stroke="#2a0e07" stroke-width="3"/>
+              <ellipse cx="152" cy="91" rx="13" ry="12" fill="#1a3d0a" opacity="0.8"/>
+              <rect x="0" y="132" width="300" height="48" fill="#111" rx="0"/>
+              <rect x="0" y="152" width="300" height="1" fill="#333" opacity="0.8"/>
+              <rect x="40" y="137" width="20" height="1" fill="#555" rx="0.5"/>
+              <rect x="100" y="137" width="20" height="1" fill="#555" rx="0.5"/>
+              <rect x="180" y="137" width="20" height="1" fill="#555" rx="0.5"/>
+              <rect x="240" y="137" width="20" height="1" fill="#555" rx="0.5"/>
+              <circle cx="38" cy="122" r="3.5" fill="#FFD54F" opacity="0.75"/>
+              <circle cx="98" cy="119" r="3.5" fill="#FFD54F" opacity="0.85"/>
+              <circle cx="198" cy="123" r="3.5" fill="#FFD54F" opacity="0.75"/>
+              <circle cx="258" cy="120" r="3.5" fill="#FFD54F" opacity="0.8"/>
+              <circle cx="48" cy="22" r="1.5" fill="white" opacity="0.55"/>
+              <circle cx="118" cy="16" r="1" fill="white" opacity="0.45"/>
+              <circle cx="198" cy="26" r="1.5" fill="white" opacity="0.65"/>
+              <circle cx="268" cy="19" r="1" fill="white" opacity="0.5"/>
+              <!-- Store sign -->
+              <rect x="185" y="52" width="105" height="62" rx="10" fill="#C8202C"/>
+              <rect x="188" y="55" width="99" height="56" rx="8" fill="#D8303C" opacity="0.4"/>
+              <text x="237" y="80" text-anchor="middle" font-family="serif" font-size="11" fill="white" font-weight="700" letter-spacing="1">SAMBAL</text>
+              <text x="237" y="95" text-anchor="middle" font-family="serif" font-size="8.5" fill="rgba(255,255,255,0.85)" letter-spacing="0.5">PENYETAN</text>
+              <text x="237" y="108" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#FFD59E" letter-spacing="2">KEMANG</text>
+            </svg>
+          </div>
+          <div class="absolute top-4 left-4 bg-chili text-white text-[11px] font-body font-bold px-3 py-1 rounded-full tracking-wide shadow-md">
+            Cabang 1
+          </div>
+        </div>
+
+        <div class="p-7">
+          <h3 class="font-display text-2xl font-bold text-dark mb-1.5">Kemang, Jakarta Selatan</h3>
+          <p class="font-body text-dark/55 text-sm mb-5">Jl. Bangka Raya No. 29A, Kemang, Jakarta Selatan</p>
+
+          <a href="https://maps.google.com/?q=Jl.+Bangka+Raya+No.+29A+Kemang+Jakarta+Selatan" target="_blank"
+             class="inline-flex items-center gap-2 text-chili font-body text-sm font-semibold mb-6 hover:underline underline-offset-2">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M7 0C4.2 0 2 2.2 2 5C2 8.75 7 16 7 16s5-7.25 5-11C12 2.2 9.8 0 7 0zm0 7C5.9 7 5 6.1 5 5s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+            Buka di Google Maps →
+          </a>
+
+          <p class="font-body text-[11px] text-dark/40 font-semibold tracking-widest uppercase mb-3">Pesan via</p>
+          <div class="grid grid-cols-3 gap-2">
+            <a href="https://gofood.link/a/MZAgAQ5" target="_blank" class="platform-btn p-gofood text-white rounded-xl py-3 text-xs font-body font-bold text-center flex flex-col items-center gap-1.5 shadow-sm">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" fill="white" opacity="0.2"/><path d="M11 6C8.2 6 6 8.2 6 11C6 13.8 8.2 16 11 16C12.8 16 14.4 15.1 15.3 13.7H12.5V12.3H17V13C17 15.8 14.8 18 12 18C8.1 18 5 14.9 5 11C5 7.1 8.1 4 12 4C13.8 4 15.5 4.7 16.7 5.9L15.7 6.9C14.8 6 13.5 5.5 12 5.5C8.7 5.5 6 8.2 6 11.5" fill="white"/><path d="M8 11h6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>GoFood</span>
+            </a>
+            <a href="https://r.grab.com/g/6-20250708_113439_df14b726140d4e5e81758ab8eda41daa_MEXMPS-6-C62CRTNKNTJFCE" target="_blank" class="platform-btn p-grab text-white rounded-xl py-3 text-xs font-body font-bold text-center flex flex-col items-center gap-1.5 shadow-sm">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" fill="white" opacity="0.2"/><path d="M11 5C7.7 5 5 7.7 5 11C5 14.3 7.7 17 11 17C12.7 17 14.2 16.3 15.3 15.2V11.5H11.5V13H13.7C13.1 14 12.1 14.5 11 14.5C8.8 14.5 7 12.7 7 10.5C7 8.3 8.8 6.5 11 6.5C12 6.5 12.9 6.9 13.6 7.5L14.9 6.2C13.9 5.4 12.5 5 11 5Z" fill="white"/></svg>
+              <span>GrabFood</span>
+            </a>
+            <a href="https://shopee.co.id/universal-link/now-food/shop/21848086" target="_blank" class="platform-btn p-shopee text-white rounded-xl py-3 text-xs font-body font-bold text-center flex flex-col items-center gap-1.5 shadow-sm">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" fill="white" opacity="0.2"/><path d="M7 8h8l-1 7H8L7 8z" fill="white"/><path d="M9 8V7a2 2 0 0 1 4 0v1" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+              <span>ShopeeFood</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Depok ── -->
+      <div class="branch-card bg-white rounded-3xl overflow-hidden shadow-lg reveal-r">
+        <div class="h-52 relative overflow-hidden" style="background:linear-gradient(145deg,#030d02 0%,#0f3a08 100%);">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 300 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="92" width="300" height="88" fill="#020800" opacity="0.95"/>
+              <ellipse cx="80" cy="90" rx="95" ry="38" fill="#0d2a07" opacity="0.7"/>
+              <ellipse cx="220" cy="94" rx="85" ry="34" fill="#0a2005" opacity="0.65"/>
+              <rect x="18" y="72" width="24" height="68" rx="3" fill="#152e0a"/>
+              <rect x="56" y="62" width="28" height="78" rx="3" fill="#1a3d0d"/>
+              <rect x="98" y="50" width="38" height="90" rx="3" fill="#152e0a"/><rect x="106" y="40" width="22" height="42" rx="2" fill="#1a3d0d"/>
+              <line x1="152" y1="82" x2="152" y2="130" stroke="#1a3d0d" stroke-width="5"/>
+              <ellipse cx="152" cy="70" rx="21" ry="19" fill="#1e5c14" opacity="0.9"/>
+              <line x1="190" y1="88" x2="190" y2="130" stroke="#152e0a" stroke-width="4"/>
+              <ellipse cx="190" cy="77" rx="17" ry="15" fill="#1a4d10" opacity="0.9"/>
+              <rect x="0" y="132" width="300" height="48" fill="#0a0a0a"/>
+              <rect x="0" y="152" width="300" height="1" fill="#222" opacity="0.9"/>
+              <circle cx="33" cy="122" r="3" fill="#FFD54F" opacity="0.65"/>
+              <circle cx="88" cy="117" r="3" fill="#FFD54F" opacity="0.75"/>
+              <circle cx="228" cy="120" r="3" fill="#FFD54F" opacity="0.65"/>
+              <circle cx="40" cy="26" r="1.5" fill="white" opacity="0.45"/>
+              <circle cx="148" cy="18" r="1" fill="white" opacity="0.55"/>
+              <circle cx="218" cy="23" r="1.5" fill="white" opacity="0.45"/>
+              <!-- Store sign -->
+              <rect x="200" y="55" width="96" height="60" rx="10" fill="#C8202C"/>
+              <rect x="203" y="58" width="90" height="54" rx="8" fill="#D8303C" opacity="0.35"/>
+              <text x="248" y="79" text-anchor="middle" font-family="serif" font-size="11" fill="white" font-weight="700" letter-spacing="1">SAMBAL</text>
+              <text x="248" y="94" text-anchor="middle" font-family="serif" font-size="8.5" fill="rgba(255,255,255,0.85)" letter-spacing="0.5">PENYETAN</text>
+              <text x="248" y="107" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#FFD59E" letter-spacing="2">DEPOK</text>
+            </svg>
+          </div>
+          <div class="absolute top-4 left-4 bg-green-600 text-white text-[11px] font-body font-bold px-3 py-1 rounded-full tracking-wide shadow-md">
+            Cabang 2
+          </div>
+        </div>
+
+        <div class="p-7">
+          <h3 class="font-display text-2xl font-bold text-dark mb-1.5">Margonda, Depok</h3>
+          <p class="font-body text-dark/55 text-sm mb-5">Jl. Margonda No.505C, Pondok Cina, Depok</p>
+
+          <a href="https://maps.google.com/?q=Jl.+Margonda+No.505C+Pondok+Cina+Depok" target="_blank"
+             class="inline-flex items-center gap-2 text-chili font-body text-sm font-semibold mb-6 hover:underline underline-offset-2">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M7 0C4.2 0 2 2.2 2 5C2 8.75 7 16 7 16s5-7.25 5-11C12 2.2 9.8 0 7 0zm0 7C5.9 7 5 6.1 5 5s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+            Buka di Google Maps →
+          </a>
+
+          <p class="font-body text-[11px] text-dark/40 font-semibold tracking-widest uppercase mb-3">Pesan via</p>
+          <div class="grid grid-cols-3 gap-2">
+            <a href="https://gofood.link/a/PtojY5h" target="_blank" class="platform-btn p-gofood text-white rounded-xl py-3 text-xs font-body font-bold text-center flex flex-col items-center gap-1.5 shadow-sm">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" fill="white" opacity="0.2"/><path d="M11 6C8.2 6 6 8.2 6 11C6 13.8 8.2 16 11 16C12.8 16 14.4 15.1 15.3 13.7H12.5V12.3H17V13C17 15.8 14.8 18 12 18C8.1 18 5 14.9 5 11C5 7.1 8.1 4 12 4C13.8 4 15.5 4.7 16.7 5.9L15.7 6.9C14.8 6 13.5 5.5 12 5.5C8.7 5.5 6 8.2 6 11.5" fill="white"/><path d="M8 11h6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>GoFood</span>
+            </a>
+            <a href="https://r.grab.com/g/6-20251110_145911_0492d373e505446e8320ca1f4f1d2b04_MEXMPS-6-C7TWABCKAEWDNT" target="_blank" class="platform-btn p-grab text-white rounded-xl py-3 text-xs font-body font-bold text-center flex flex-col items-center gap-1.5 shadow-sm">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" fill="white" opacity="0.2"/><path d="M11 5C7.7 5 5 7.7 5 11C5 14.3 7.7 17 11 17C12.7 17 14.2 16.3 15.3 15.2V11.5H11.5V13H13.7C13.1 14 12.1 14.5 11 14.5C8.8 14.5 7 12.7 7 10.5C7 8.3 8.8 6.5 11 6.5C12 6.5 12.9 6.9 13.6 7.5L14.9 6.2C13.9 5.4 12.5 5 11 5Z" fill="white"/></svg>
+              <span>GrabFood</span>
+            </a>
+            <a href="https://shopee.co.id/universal-link/now-food/shop/22440882" target="_blank" class="platform-btn p-shopee text-white rounded-xl py-3 text-xs font-body font-bold text-center flex flex-col items-center gap-1.5 shadow-sm">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" fill="white" opacity="0.2"/><path d="M7 8h8l-1 7H8L7 8z" fill="white"/><path d="M9 8V7a2 2 0 0 1 4 0v1" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+              <span>ShopeeFood</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ PESAN SEKARANG ══════════════ -->
+<section id="pesan" class="py-28 px-6 md:px-14 relative overflow-hidden" style="background:linear-gradient(160deg,#180804 0%,#3d1408 100%);">
+  <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 15% 50%,#C8202C 0%,transparent 45%),radial-gradient(circle at 85% 20%,#C69214 0%,transparent 40%);"></div>
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="text-center mb-14 reveal">
+      <div class="flex justify-center mb-4"><div class="flame mx-auto"></div></div>
+      <span class="font-body text-[11px] font-semibold tracking-[0.2em] uppercase text-gold">Siap Memesan?</span>
+      <h2 class="font-display text-4xl md:text-[52px] font-bold text-white mt-3 leading-tight">
+        Pesan <em class="text-chili">Sekarang</em>
+      </h2>
+      <p class="font-body text-white/55 mt-4 max-w-lg mx-auto text-[15px]">Hubungi kami langsung via WhatsApp untuk delivery, pertanyaan, atau reservasi meja</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+      <!-- SPOD Delivery -->
+      <a href="https://wa.me/6285184000373?text=Halo%20Sambal%20Penyetan!%20Saya%20mau%20pesan%20delivery%20" target="_blank"
+         class="order-card bg-white/5 rounded-2xl p-8 text-center flex flex-col items-center gap-4 reveal">
+        <div class="oc-icon w-14 h-14 bg-chili rounded-2xl flex items-center justify-center transition-colors">
+          <!-- Delivery scooter icon -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 7L15 3H9L7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 11h18M7 7H3l-1 4h20l-1-4h-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="17" r="2.5" stroke="white" stroke-width="1.8"/>
+            <circle cx="18" cy="17" r="2.5" stroke="white" stroke-width="1.8"/>
+            <path d="M8.5 17h7" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display text-white font-bold text-xl mb-1">SPOD Delivery</div>
+          <div class="oc-label font-body text-white/55 text-[13px] leading-snug">Sambal Penyetan On Delivery</div>
+          <div class="font-body text-gold text-xs mt-2.5 font-medium">+62 851-8400-0373</div>
+        </div>
+        <div class="oc-arrow font-body text-white/30 text-xs mt-auto flex items-center gap-1 opacity-60 transition-all">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.6 3 2 6.6 2 12C2 17.4 6.6 21 12 21C17.4 21 22 17.4 22 12C22 6.6 17.4 3 12 3Z" fill="currentColor" opacity="0.3"/><path d="M7.5 12h9M13.5 8.5L17 12l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Chat via WhatsApp
+        </div>
+      </a>
+
+      <!-- Customer Service -->
+      <a href="https://wa.me/6285184000373?text=Halo!%20Saya%20ingin%20bertanya%20tentang%20Sambal%20Penyetan%20" target="_blank"
+         class="order-card bg-white/5 rounded-2xl p-8 text-center flex flex-col items-center gap-4 reveal">
+        <div class="oc-icon w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center transition-colors">
+          <!-- Chat bubble icon -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 10h8M8 14h5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display text-white font-bold text-xl mb-1">Customer Service</div>
+          <div class="oc-label font-body text-white/55 text-[13px] leading-snug">Pertanyaan & bantuan kami siap</div>
+          <div class="font-body text-gold text-xs mt-2.5 font-medium">+62 851-8400-0373</div>
+        </div>
+        <div class="oc-arrow font-body text-white/30 text-xs mt-auto flex items-center gap-1 opacity-60 transition-all">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.6 3 2 6.6 2 12C2 17.4 6.6 21 12 21C17.4 21 22 17.4 22 12C22 6.6 17.4 3 12 3Z" fill="currentColor" opacity="0.3"/><path d="M7.5 12h9M13.5 8.5L17 12l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Chat via WhatsApp
+        </div>
+      </a>
+
+      <!-- Reservasi -->
+      <a href="https://wa.me/6285143007010?text=Halo!%20Saya%20ingin%20reservasi%20meja%20di%20Sambal%20Penyetan%20" target="_blank"
+         class="order-card bg-white/5 rounded-2xl p-8 text-center flex flex-col items-center gap-4 reveal">
+        <div class="oc-icon w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center transition-colors">
+          <!-- Calendar/table icon -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="18" rx="3" stroke="white" stroke-width="1.8"/>
+            <path d="M3 10h18" stroke="white" stroke-width="1.8"/>
+            <path d="M8 2v4M16 2v4" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="7" y="14" width="4" height="4" rx="1" fill="white" opacity="0.7"/>
+            <rect x="13" y="14" width="4" height="4" rx="1" fill="white" opacity="0.7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display text-white font-bold text-xl mb-1">Reservasi</div>
+          <div class="oc-label font-body text-white/55 text-[13px] leading-snug">Booking meja untuk acara spesial</div>
+          <div class="font-body text-gold text-xs mt-2.5 font-medium">+62 851-4300-7010</div>
+        </div>
+        <div class="oc-arrow font-body text-white/30 text-xs mt-auto flex items-center gap-1 opacity-60 transition-all">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.6 3 2 6.6 2 12C2 17.4 6.6 21 12 21C17.4 21 22 17.4 22 12C22 6.6 17.4 3 12 3Z" fill="currentColor" opacity="0.3"/><path d="M7.5 12h9M13.5 8.5L17 12l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Chat via WhatsApp
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ SOSIAL MEDIA ══════════════ -->
+<section id="sosmed" class="py-28 px-6 md:px-14" style="background:#F3E9D8;">
+  <div class="max-w-3xl mx-auto text-center reveal">
+    <div class="flex justify-center mb-4"><div class="flame mx-auto"></div></div>
+    <span class="sec-label">Ikuti Kami</span>
+    <h2 class="font-display text-4xl md:text-[52px] font-bold text-dark mt-3 mb-4 leading-tight">
+      Selalu <em class="text-chili">Update</em>
+    </h2>
+    <p class="font-body text-dark/55 mb-12 text-[15px] max-w-sm mx-auto">Ikuti kami di media sosial untuk promo terbaru, menu baru, dan momen penyetan seru!</p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/sambal_penyetan" target="_blank"
+         class="soc-card group flex items-center gap-4 bg-white rounded-2xl px-7 py-5 shadow-md">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2" fill="none"/>
+            <circle cx="12" cy="12" r="5" stroke="white" stroke-width="2" fill="none"/>
+            <circle cx="17.5" cy="6.5" r="1.5" fill="white"/>
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="font-display font-bold text-dark text-lg leading-tight">Instagram</div>
+          <div class="font-body text-dark/50 text-sm mt-0.5">@sambal_penyetan</div>
+        </div>
+        <svg class="ml-auto text-chili group-hover:translate-x-1 transition-transform" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@sambal_penyetan" target="_blank"
+         class="soc-card group flex items-center gap-4 bg-white rounded-2xl px-7 py-5 shadow-md">
+        <div class="w-12 h-12 rounded-xl bg-black flex items-center justify-center flex-shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9a8.16 8.16 0 004.77 1.52V7.06a4.85 4.85 0 01-1-.37z"/>
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="font-display font-bold text-dark text-lg leading-tight">TikTok</div>
+          <div class="font-body text-dark/50 text-sm mt-0.5">@sambal_penyetan</div>
+        </div>
+        <svg class="ml-auto text-chili group-hover:translate-x-1 transition-transform" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="bg-dark text-white px-6 md:px-14 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 pb-12 border-b border-white/8">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-9 h-9 bg-chili rounded-xl flex items-center justify-center shadow-md">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2C7 2 5 4.5 5 6.5C5 8.5 6.5 9.5 7 10C5.5 10.5 4 12 4 14C4 16.5 6.5 18 10 18C13.5 18 16 16.5 16 14C16 12 14.5 10.5 13 10C13.5 9.5 15 8.5 15 6.5C15 4.5 13 2 10 2Z" fill="white" opacity="0.9"/>
+              <path d="M10 4C11.5 4 13 5.2 13 6.5C13 7.8 11.8 8.5 10 8.5C8.2 8.5 7 7.8 7 6.5C7 5.2 8.5 4 10 4Z" fill="#C8202C"/>
+              <path d="M10 10.5C12.2 10.5 14 11.8 14 14C14 15.5 12.5 16.5 10 16.5C7.5 16.5 6 15.5 6 14C6 11.8 7.8 10.5 10 10.5Z" fill="#C8202C"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-bold text-lg leading-tight">Sambal Penyetan</div>
+            <div class="font-body text-[10px] text-red-300 tracking-widest uppercase mt-0.5">by Melaney Ricardo</div>
+          </div>
+        </div>
+        <p class="font-body text-white/40 text-[13px] leading-relaxed max-w-xs mb-6">
+          Penyetan otentik khas Jawa, dihadirkan dengan cinta oleh Melaney Ricardo. Pedas, lezat, dan bikin ketagihan!
+        </p>
+        <div class="flex gap-3">
+          <a href="https://www.instagram.com/sambal_penyetan" target="_blank"
+             class="w-9 h-9 bg-white/8 hover:bg-chili rounded-lg flex items-center justify-center transition-colors">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="white" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@sambal_penyetan" target="_blank"
+             class="w-9 h-9 bg-white/8 hover:bg-chili rounded-lg flex items-center justify-center transition-colors">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9a8.16 8.16 0 004.77 1.52V7.06a4.85 4.85 0 01-1-.37z"/></svg>
+          </a>
+          <a href="https://wa.me/6285184000373" target="_blank"
+             class="w-9 h-9 bg-white/8 hover:bg-green-600 rounded-lg flex items-center justify-center transition-colors">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="white"><path d="M13.6 2.4A7.84 7.84 0 0 0 8 0C3.6 0 0 3.6 0 8c0 1.4.4 2.8 1 4L0 16l4.2-1.1c1.1.6 2.5.9 3.8.9 4.4 0 8-3.6 8-8 0-2.1-.8-4.1-2.4-5.6zm-5.6 12c-1.2 0-2.4-.3-3.4-.9l-.2-.1-2.5.7.7-2.4-.2-.3C1.8 10.4 1.4 9.2 1.4 8c0-3.6 2.9-6.6 6.6-6.6 1.8 0 3.4.7 4.6 1.9 1.3 1.2 1.9 2.9 1.9 4.7-.1 3.6-3 6.4-6.5 6.4zm3.6-4.9c-.2-.1-1.2-.6-1.3-.6-.2-.1-.3-.1-.4.1s-.5.6-.6.7c-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.5-1-.6-.5-.9-1.1-1-1.3-.1-.2 0-.3.1-.4l.3-.3c.1-.1.1-.2.2-.3 0-.1 0-.2-.1-.3-.1-.1-.4-.9-.5-1.2-.1-.4-.3-.3-.4-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.9 2.2 1 2.3c.1.1 1.6 2.4 3.9 3.4.5.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.1-.1-.3-.2-.4-.4-.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigasi -->
+      <div>
+        <div class="font-body font-semibold text-white/50 text-[11px] uppercase tracking-[0.15em] mb-5">Navigasi</div>
+        <div class="flex flex-col gap-3">
+          <a href="#tentang" class="font-body text-white/45 hover:text-white text-[13px] transition-colors">Tentang Kami</a>
+          <a href="#menu" class="font-body text-white/45 hover:text-white text-[13px] transition-colors">Menu</a>
+          <a href="#cabang" class="font-body text-white/45 hover:text-white text-[13px] transition-colors">Cabang</a>
+          <a href="#pesan" class="font-body text-white/45 hover:text-white text-[13px] transition-colors">Pesan</a>
+          <a href="https://drive.google.com/drive/folders/1SEUUhUjzu2Sl520kZ-IccaQAdaadOWka" target="_blank" class="font-body text-white/45 hover:text-white text-[13px] transition-colors">Menu Lengkap</a>
+        </div>
+      </div>
+
+      <!-- Kontak -->
+      <div>
+        <div class="font-body font-semibold text-white/50 text-[11px] uppercase tracking-[0.15em] mb-5">Kontak</div>
+        <div class="flex flex-col gap-3">
+          <a href="https://wa.me/6285184000373" target="_blank" class="font-body text-white/45 hover:text-white text-[13px] transition-colors inline-flex items-start gap-2">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" class="mt-0.5 flex-shrink-0"><path d="M13.6 2.4A7.84 7.84 0 0 0 8 0C3.6 0 0 3.6 0 8c0 1.4.4 2.8 1 4L0 16l4.2-1.1c1.1.6 2.5.9 3.8.9 4.4 0 8-3.6 8-8 0-2.1-.8-4.1-2.4-5.6zm-5.6 12c-1.2 0-2.4-.3-3.4-.9l-.2-.1-2.5.7.7-2.4-.2-.3C1.8 10.4 1.4 9.2 1.4 8c0-3.6 2.9-6.6 6.6-6.6 1.8 0 3.4.7 4.6 1.9 1.3 1.2 1.9 2.9 1.9 4.7-.1 3.6-3 6.4-6.5 6.4z"/></svg>
+            SPOD: +62 851-8400-0373
+          </a>
+          <a href="https://wa.me/6285143007010" target="_blank" class="font-body text-white/45 hover:text-white text-[13px] transition-colors inline-flex items-start gap-2">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" class="mt-0.5 flex-shrink-0"><path d="M13.6 2.4A7.84 7.84 0 0 0 8 0C3.6 0 0 3.6 0 8c0 1.4.4 2.8 1 4L0 16l4.2-1.1c1.1.6 2.5.9 3.8.9 4.4 0 8-3.6 8-8 0-2.1-.8-4.1-2.4-5.6zm-5.6 12c-1.2 0-2.4-.3-3.4-.3l-.2-.1-2.5.7.7-2.4-.2-.3C1.8 10.4 1.4 9.2 1.4 8c0-3.6 2.9-6.6 6.6-6.6 1.8 0 3.4.7 4.6 1.9 1.3 1.2 1.9 2.9 1.9 4.7-.1 3.6-3 6.4-6.5 6.4z"/></svg>
+            Reservasi: +62 851-4300-7010
+          </a>
+          <div class="font-body text-white/40 text-[13px] inline-flex items-start gap-2">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" class="mt-0.5 flex-shrink-0"><path d="M6 0C3.2 0 1 2.2 1 5C1 8.75 6 14 6 14s5-5.75 5-9C11 2.2 8.8 0 6 0zm0 7C4.9 7 4 6.1 4 5s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+            Jl. Bangka Raya 29A, Kemang
+          </div>
+          <div class="font-body text-white/40 text-[13px] inline-flex items-start gap-2">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" class="mt-0.5 flex-shrink-0"><path d="M6 0C3.2 0 1 2.2 1 5C1 8.75 6 14 6 14s5-5.75 5-9C11 2.2 8.8 0 6 0zm0 7C4.9 7 4 6.1 4 5s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+            Jl. Margonda 505C, Depok
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-7 flex flex-col md:flex-row items-center justify-between gap-3">
+      <p class="font-body text-white/25 text-xs">© 2025 Sambal Penyetan by Melaney Ricardo. All rights reserved.</p>
+      <p class="font-body text-white/25 text-xs">Dibuat dengan cinta dari Jakarta</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // ── Navbar scroll ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ── Mobile menu ──
+  let open = false;
+  function toggleMenu() {
+    open = !open;
+    document.getElementById('mobile-menu').classList.toggle('open', open);
+    const h1 = document.getElementById('h1');
+    const h2 = document.getElementById('h2');
+    const h3 = document.getElementById('h3');
+    h1.style.transform = open ? 'rotate(45deg) translate(5px, 5px)' : '';
+    h2.style.opacity = open ? '0' : '1';
+    h3.style.transform = open ? 'rotate(-45deg) translate(5px, -5px)' : '';
+  }
+
+  // ── Scroll reveal ──
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 70);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => obs.observe(el));
+
+  // ── Menu filter ──
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#menu-grid .menu-card').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = show ? '' : 'none';
+      if (show) card.style.animation = 'hUp 0.35s ease both';
+    });
+  }
+</script>
+</body>
+</html>
